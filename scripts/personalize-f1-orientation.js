@@ -301,42 +301,46 @@ function rotateSvg(svgContent, angle, targetWidth = TARGET_WIDTH, targetHeight =
     return `${svgOpenTag}\n  <g transform="${transformAttr}">\n${indentedContent}\n  </g>\n</svg>\n`;
 }
 
-const srcBaseDir = path.join(rootDir, 'circuits', 'minimal');
-const outBaseDir = path.join(rootDir, 'circuits', 'f1-orientation', 'minimal');
-
-if (!fs.existsSync(srcBaseDir)) {
-    console.error(`Error: Source directory not found at ${srcBaseDir}`);
-    process.exit(1);
-}
-
-const styles = fs.readdirSync(srcBaseDir, { withFileTypes: true })
-    .filter(entry => entry.isDirectory())
-    .map(entry => entry.name);
+const variants = ['minimal', 'detailed'];
 
 let totalGeneratedCount = 0;
 
-for (const style of styles) {
-    const styleSrcDir = path.join(srcBaseDir, style);
-    const styleOutDir = path.join(outBaseDir, style);
+for (const variant of variants) {
+    const srcBaseDir = path.join(rootDir, 'circuits', variant);
+    const outBaseDir = path.join(rootDir, 'circuits', 'f1-orientation', variant);
 
-    for (const [layoutId, angle] of orientationMap.entries()) {
-        const svgFileName = `${layoutId}.svg`;
-        const srcFilePath = path.join(styleSrcDir, svgFileName);
+    if (!fs.existsSync(srcBaseDir)) {
+        console.warn(`Warning: Source directory not found at ${srcBaseDir}, skipping.`);
+        continue;
+    }
 
-        if (fs.existsSync(srcFilePath)) {
-            if (!fs.existsSync(styleOutDir)) {
-                fs.mkdirSync(styleOutDir, { recursive: true });
+    const styles = fs.readdirSync(srcBaseDir, { withFileTypes: true })
+        .filter(entry => entry.isDirectory())
+        .map(entry => entry.name);
+
+    for (const style of styles) {
+        const styleSrcDir = path.join(srcBaseDir, style);
+        const styleOutDir = path.join(outBaseDir, style);
+
+        for (const [layoutId, angle] of orientationMap.entries()) {
+            const svgFileName = `${layoutId}.svg`;
+            const srcFilePath = path.join(styleSrcDir, svgFileName);
+
+            if (fs.existsSync(srcFilePath)) {
+                if (!fs.existsSync(styleOutDir)) {
+                    fs.mkdirSync(styleOutDir, { recursive: true });
+                }
+
+                const rawSvg = fs.readFileSync(srcFilePath, 'utf8');
+                const rotatedSvg = rotateSvg(rawSvg, angle, TARGET_WIDTH, TARGET_HEIGHT);
+                const outFilePath = path.join(styleOutDir, svgFileName);
+
+                fs.writeFileSync(outFilePath, rotatedSvg, 'utf8');
+                console.log(`Generated: ${path.relative(rootDir, outFilePath)} (${angle}°, ${TARGET_WIDTH}x${TARGET_HEIGHT})`);
+                totalGeneratedCount++;
             }
-
-            const rawSvg = fs.readFileSync(srcFilePath, 'utf8');
-            const rotatedSvg = rotateSvg(rawSvg, angle, TARGET_WIDTH, TARGET_HEIGHT);
-            const outFilePath = path.join(styleOutDir, svgFileName);
-
-            fs.writeFileSync(outFilePath, rotatedSvg, 'utf8');
-            console.log(`Generated: ${path.relative(rootDir, outFilePath)} (${angle}°, ${TARGET_WIDTH}x${TARGET_HEIGHT})`);
-            totalGeneratedCount++;
         }
     }
 }
 
-console.log(`\nDone! Successfully generated ${totalGeneratedCount} SVG file(s) in circuits/f1-orientation/minimal.`);
+console.log(`\nDone! Successfully generated ${totalGeneratedCount} SVG file(s) in circuits/f1-orientation.`);

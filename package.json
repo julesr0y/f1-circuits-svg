@@ -1,7 +1,7 @@
 {
   "name": "f1-circuits-svg",
   "version": "1.0.0",
-  "description": "Formula 1 circuit layouts in minimal SVG format.",
+  "description": "All Formula 1 circuit layouts and their evolutions from 1950 to nowadays.",
   "type": "commonjs",
   "scripts": {
     "personalize:f1-orientation": "node scripts/personalize-f1-orientation.js"

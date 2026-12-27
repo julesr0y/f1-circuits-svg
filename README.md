@@ -97,19 +97,25 @@ All layouts are available in **minimal** style (track layout only) across **4 vi
 
 - **Black** (`circuits/minimal/black/`):
 
-  <img src="readme/kyalami-2.svg" alt="Kyalami" width="150" height="150">
+  <img src="readme/minimal/kyalami-2.svg" alt="Kyalami" width="150" height="150">
 
 - **Black outline** (`circuits/minimal/black-outline/`):
 
-  <img src="readme/spa-francorchamps-3.svg" alt="Spa-Francorchamps" width="150" height="150">
+  <img src="readme/minimal/spa-francorchamps-3.svg" alt="Spa-Francorchamps" width="150" height="150">
 
 - **White** (`circuits/minimal/white/`):
 
-  <img src="readme/estoril-2.svg" alt="Estoril" width="150" height="150">
+  <img src="readme/minimal/estoril-2.svg" alt="Estoril" width="150" height="150">
 
 - **White outline** (`circuits/minimal/white-outline/`):
 
-  <img src="readme/monza-2.svg" alt="Monza" width="150" height="150">
+  <img src="readme/minimal/monza-2.svg" alt="Monza" width="150" height="150">
+
+A **detailed** style (track layout, starting line, track direction) is also available in the `circuits/detailed/` directory for circuits from 2026 and 2027 season (also **4 visual variants):
+
+- Example with **white-outline**:
+
+ <img src="readme/detailed/istanbul-1.svg" alt="Istanbul" width="150" height="150"> 
 
 ### Structure
 
@@ -124,6 +130,12 @@ All layouts are available in **minimal** style (track layout only) across **4 vi
 │       ├── black-outline/         # Black outer stroke (#000, 20) + white inner stroke (#fff, 5)
 │       ├── white/                 # Solid white stroke (#fff, stroke-width="20")
 │       └── white-outline/         # White outer stroke (#fff, 20) + black inner stroke (#000, 5)
+│   └── detailed/
+│       ├── black/                 # Solid black stroke (#000, stroke-width="20")
+│       ├── black-outline/         # Black outer stroke (#000, 20) + white inner stroke (#fff, 5)
+│       ├── white/                 # Solid white stroke (#fff, stroke-width="20")
+│       └── white-outline/         # White outer stroke (#fff, 20) + black inner stroke (#000, 5)
+│
 ├── readme/                        # Preview SVGs used in this README
 └── scripts/
     └── personalize-f1-orientation.js
@@ -155,7 +167,7 @@ Run with Node.js:
 npm run personalize:f1-orientation
 ```
 
-Generated files are saved in `circuits/f1-orientation/minimal/` across the 4 styles (`black`, `black-outline`, `white`, `white-outline`).
+Generated files are saved in `circuits/f1-orientation/` across the minimal and detailed styles.
 
 ### Sources
 
