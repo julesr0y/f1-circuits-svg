@@ -83,7 +83,7 @@ This repository contains SVG layouts and historical evolutions of all circuits t
   • Sepang International Circuit (Sepang) <br>
   • Shanghai International Circuit (Shanghai) <br>
   • Silverstone Circuit (Silverstone) <br>
-  • Sochi Autodrom (Sochi) <br>
+  • Sirius Autodrom (Sochi) <br>
   • Suzuka Circuit (Suzuka) <br>
   • Valencia Street Circuit (Valencia) <br>
   • Watkins Glen International (Watkins Glen) <br>
@@ -111,7 +111,7 @@ All layouts are available in **minimal** style (track layout only) across **4 vi
 
   <img src="readme/minimal/monza-2.svg" alt="Monza" width="150" height="150">
 
-A **detailed** style (track layout, starting line, track direction) is also available in the `circuits/detailed/` directory for circuits from 2026 and 2027 season (also **4 visual variants):
+A **detailed** style (track layout, starting line, track direction) is also available in the `circuits/detailed/` directory for circuits from 2026 and 2027 season (also **4 visual variants**):
 
 - Example with **white-outline**:
 

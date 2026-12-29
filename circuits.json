@@ -1162,14 +1162,14 @@
         ]
     },
     {
-        "id": "sochi",
-        "name": "Sochi Autodrom",
+        "id": "sirius",
+        "name": "Sirius Autodrom",
         "countryId": "russia",
         "latitude": 43.410278,
         "longitude": 39.968271,
         "layouts": [
             {
-                "layoutId": "sochi-1",
+                "layoutId": "sirius-1",
                 "seasons": "2014-2021"
             }
         ]
